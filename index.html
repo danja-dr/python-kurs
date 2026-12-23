@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python тілінде бағдарламалау</title>
+<meta name="claude:search" content="Python тілінде бағдарламалау бойынша қазақ тіліндегі электрондық оқу курсы: төрт модуль, видеосабақтар, теория, код мысалдары, модуль тесттері, қорытынды тест және браузердегі Python редакторы. Көк-сары түсті заманауи интерфейс, анимациялары бар. E-learning, онлайн курс, LMS сияқты.">
+<meta name="author" content="Габаев Джамал Русланович">
+<meta name="copyright" content="© 2026 Габаев Джамал Русланович">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a1422);
+  --ink:light-dark(#0f1e33,#e9eff8);
+  --muted:light-dark(#53647b,#9fb1c8);
+  --card:light-dark(#f2f6fb,#111f35);
+  --card2:light-dark(#ffffff,#15263f);
+  --line:light-dark(#d9e3ef,#223858);
+  --py:#3776ab;
+  --deep:light-dark(#1d4f7c,#0f2d4d);
+  --yel:#ffd43b;
+  --yel-ink:#3b2f00;
+  --ok:light-dark(#178a50,#3ccf86);
+  --bad:light-dark(#c4314b,#ff6b84);
+  --code:#0d1b2e;
+  --r:18px;
+  --head:"Unbounded","Onest",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Onest",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:clamp(18px,2.2vw,22px)}
+p{margin:0 0 1em}
+a{color:inherit}
+code,pre,.mono,textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:6px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:15px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font:500 12px "Onest",sans-serif;color:var(--muted)}
+nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;color:var(--muted)}
+nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--card)}
+.menu-btn{display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;width:44px;height:44px}
+.pbar{height:3px;background:transparent}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--py),var(--yel));transition:width .6s ease}
+@media(max-width:900px){
+  .menu-btn{display:block}
+  nav.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 16px;flex-direction:column}
+  nav.links.open{display:flex}
+  nav.links a{padding:14px}
+}
+
+/* Hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;isolation:isolate}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#3776ab;top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:#ffd43b;bottom:-160px;right:10%;opacity:.28;animation-delay:-5s}
+.b3{width:260px;height:260px;background:#5aa0e0;top:30%;right:-60px;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+.grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 0 rgba(255,212,59,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,212,59,0)}100%{box-shadow:0 0 0 0 rgba(255,212,59,0)}}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:18px 0 18px;line-height:1.05}
+.hero h1 span{color:var(--yel)}
+.hero p.lead{font-size:18px;color:#d5e3f2;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yel);color:var(--yel-ink);box-shadow:0 10px 30px -10px rgba(255,212,59,.7)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.p{background:var(--py);color:#fff}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.stats b{display:block;font:700 24px var(--head);color:var(--yel)}
+.stats span{font-size:13px;color:#c9d9ea}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Code window */
+.win{background:var(--code);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s}
+.win:hover{transform:none}
+.win-top{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.win-top i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.win-top i:nth-child(2){background:#febc2e}.win-top i:nth-child(3){background:#28c840}
+.win-top span{margin-left:10px;font:13px "JetBrains Mono",monospace;color:#8aa2bf}
+.win pre{margin:0;padding:20px 22px;min-height:330px;font-size:14px;line-height:1.7;color:#dbe7f5;white-space:pre-wrap}
+.win .out{border-top:1px dashed rgba(255,255,255,.12);padding:12px 22px 18px;font:13.5px "JetBrains Mono",monospace;color:#7ee2a8;min-height:70px;white-space:pre-wrap}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--yel);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.k{color:#ff9ac1}.s{color:#ffd76b}.c{color:#6f88a6;font-style:italic}.n{color:#8ed1ff}.b{color:#7ee2a8}.f{color:#b3a3ff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.win{transform:none}.win pre{min-height:0}}
+
+/* Sections */
+section.band{padding:84px 0}
+section.alt{background:var(--card)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head p{color:var(--muted);max-width:560px;margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.about ul{padding:0;margin:0;list-style:none;display:grid;gap:12px}
+.about li{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.about li svg{flex:none;width:22px;height:22px;color:var(--py)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.facts b{display:block;font:700 30px var(--head);color:var(--py)}
+.facts span{color:var(--muted);font-size:14px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* Module cards */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mod{position:relative;display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.mod:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(31,78,121,.55);border-color:var(--py)}
+.mod .num{position:absolute;right:18px;top:6px;font:800 96px var(--head);color:var(--py);opacity:.09;line-height:1}
+.mod .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--py);color:#fff}
+.mod .ico svg{width:28px;height:28px}
+.mod h3{margin:4px 0 0}
+.mod p{color:var(--muted);margin:0}
+.mod .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:auto}
+.mod .meta span{display:inline-flex;gap:6px;align-items:center}
+.mod .meta svg{width:16px;height:16px}
+.mprog{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.mprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--py),var(--yel));border-radius:9px;transition:width .8s ease}
+.mod .go{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--py)}
+.mod .go svg{width:18px;height:18px;transition:transform .3s}
+.mod:hover .go svg{transform:translateX(5px)}
+@media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr)}}
+
+/* Steps / roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:10px}
+.road div{padding:18px 14px 0;border-top:4px solid var(--line);position:relative}
+.road div::before{content:"";position:absolute;top:-12px;left:14px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--py)}
+.road div.done{border-top-color:var(--py)}
+.road div.done::before{background:var(--yel)}
+.road b{display:block;font-family:var(--head);font-size:14px;margin:8px 0 4px}
+.road span{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+
+/* Module page */
+.mhero{background:var(--deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.mhero .wrap{padding-top:44px;padding-bottom:44px}
+.crumb{font-size:14px;color:#c4d6ea;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{color:#fff}
+.mhero h1{font-size:clamp(30px,4.6vw,50px);margin:14px 0 12px}
+.mhero p{color:#d5e3f2;max-width:720px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.goals span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:99px;font-size:14px}
+.mlayout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;padding-top:36px;padding-bottom:70px}
+.side{position:sticky;top:90px;align-self:start;display:grid;gap:8px}
+.side h4{margin:0 0 6px;font:600 13px "Onest";color:var(--muted)}
+.side button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);transition:border-color .2s,background .2s}
+.side button:hover{border-color:var(--py)}
+.side button.on{background:var(--py);border-color:var(--py);color:#fff}
+.side .st{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.side button.on .st{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
+.side .st.ok{background:var(--ok);color:#fff;border-color:transparent}
+.side .st svg{width:14px;height:14px}
+.mnav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+@media(max-width:900px){.mlayout{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.side h4{grid-column:1/-1}}
+
+.lesson h2{font-size:clamp(24px,3.2vw,34px)}
+.lesson h3{margin-top:28px}
+.lesson ul{padding-left:20px}
+.lesson li{margin-bottom:6px}
+.tag{display:inline-block;background:var(--yel);color:var(--yel-ink);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px;margin-bottom:12px}
+.note{border-left:4px solid var(--yel);background:var(--card);padding:14px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.note b{color:var(--py)}
+
+/* Video */
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#1d4f7c,#0d1b2e);margin:10px 0 8px;box-shadow:0 30px 60px -35px rgba(13,27,46,.8)}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.video .poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;border:0;background:linear-gradient(0deg,rgba(8,18,32,.92),rgba(8,18,32,.2) 60%,transparent);color:#fff;text-align:left;width:100%}
+.video .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--yel);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,212,59,.6);animation:pulse 2.2s infinite;transition:transform .3s}
+.video .poster:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.video .play svg{width:34px;height:34px;color:#1b1500;margin-left:5px}
+.video .poster b{font:700 clamp(16px,2.2vw,22px) var(--head);display:block;margin-bottom:4px}
+.video .poster span{font-size:14px;color:#c9d9ea}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(135deg,#1d4f7c,#0d1b2e)}
+.vlink{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.vlink a{color:var(--py);font-weight:600}
+
+/* Code blocks */
+.codebox{background:var(--code);border-radius:16px;margin:16px 0;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.codebox .bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:rgba(255,255,255,.04);font:13px "JetBrains Mono",monospace;color:#8aa2bf}
+.codebox .bar span{margin-right:auto}
+.codebox .bar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#dbe7f5;border-radius:9px;padding:6px 12px;font-size:13px;min-height:34px}
+.codebox .bar button:hover{background:rgba(255,255,255,.16)}
+.codebox pre{margin:0;padding:16px 18px;color:#dbe7f5;font-size:14px;line-height:1.65}
+
+/* Tasks & quiz */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:30px}
+.tasks{counter-reset:t;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.tasks li{counter-increment:t;display:flex;gap:14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tasks li::before{content:counter(t);flex:none;width:30px;height:30px;border-radius:10px;background:var(--py);color:#fff;display:grid;place-items:center;font-weight:700}
+.q{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.q p{font-weight:600;margin-bottom:10px}
+.q label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:border-color .2s,background .2s;min-height:44px}
+.q label:hover{border-color:var(--py)}
+.q input{accent-color:var(--py);width:18px;height:18px;flex:none}
+.q label.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.q label.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.result{display:none;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.result.show{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.result>div:last-child{flex:1 1 240px}
+.panel>h3{margin-top:0}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--py) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:60px;height:60px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font:700 14px var(--head)}
+
+/* Editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.ed .codebox{margin:0;display:flex;flex-direction:column}
+.ed textarea{width:100%;min-height:340px;flex:1;resize:vertical;background:transparent;color:#e3edf8;border:0;padding:16px 18px;font:15px/1.65 "JetBrains Mono",monospace;tab-size:4;outline:none}
+.ed .side2{display:grid;gap:14px;grid-template-rows:auto 1fr}
+.ed .stdin{width:100%;min-height:80px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;font:15px "JetBrains Mono",monospace;resize:vertical}
+.ed .output{background:var(--code);color:#7ee2a8;border-radius:16px;padding:16px 18px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;min-height:220px;overflow:auto;margin:0}
+.ed .output .err{color:#ff8fa3}
+.ed label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.ed-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.ed-tools select{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font:16px "Onest"}
+.status{font-size:14px;color:var(--muted)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
+
+/* Glossary */
+.gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gloss div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .3s,border-color .3s}
+.gloss div:hover{transform:translateY(-3px);border-color:var(--py)}
+.gloss b{font-family:var(--head);font-size:15px;color:var(--py);display:block;margin-bottom:6px}
+.gloss span{color:var(--muted);font-size:15px}
+.search{width:100%;max-width:360px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 16px;font:16px "Onest"}
+@media(max-width:900px){.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gloss{grid-template-columns:minmax(0,1fr)}}
+
+/* Certificate */
+.cert{display:none;margin-top:22px;background:linear-gradient(135deg,#fff,#f4f8fd);color:#0f1e33;border-radius:22px;padding:clamp(22px,4vw,44px);text-align:center;position:relative;overflow:hidden;border:2px solid var(--py)}
+.cert.show{display:block;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+.cert::before{content:"";position:absolute;inset:10px;border:1px dashed #9db8d4;border-radius:16px;pointer-events:none}
+.cert small{color:#53647b;font-weight:600}
+.cert h3{font-size:clamp(26px,4vw,40px);color:#1d4f7c;margin:10px 0}
+.cert .who{font:700 clamp(22px,3.4vw,32px) var(--head);border-bottom:2px solid #ffd43b;display:inline-block;padding:0 12px 6px;margin:10px 0 14px}
+.cert .sig{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;text-align:left;font-size:14px;color:#53647b}
+.cert .sig b{display:block;color:#0f1e33}
+
+/* Author */
+.author{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;background:var(--deep);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;isolation:isolate}
+.avatar{width:150px;height:150px;border-radius:40px;background:linear-gradient(135deg,var(--yel),#f3a712);color:#1b1500;display:grid;place-items:center;font:800 48px var(--head);transform:rotate(-6deg);box-shadow:0 20px 50px -20px rgba(255,212,59,.7)}
+.author h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:6px}
+.author dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:18px 0 0}
+.author dt{color:#b9cde3}
+.author dd{margin:0;font-weight:600}
+.author a{color:var(--yel)}
+@media(max-width:640px){.author{grid-template-columns:minmax(0,1fr)}.avatar{width:110px;height:110px;font-size:36px}}
+
+footer{background:#081221;color:#b9cde3;padding:40px 0 30px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{color:#fff}
+footer a{color:var(--yel)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;z-index:99;transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.toast.show{visibility:visible;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
+.view{display:none}.view.on{display:block;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Басты бет">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#3776ab" d="M19.8 3c-8.5 0-8 3.7-8 3.7v3.8h8.1v1.2H8.6S3 11 3 19.9s4.8 8.6 4.8 8.6h2.9v-4.1s-.2-4.9 4.8-4.9h8.2s4.6.1 4.6-4.5V7.6S29.1 3 19.8 3zm-4.5 2.6a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/><path fill="#ffd43b" d="M20.2 37c8.5 0 8-3.7 8-3.7v-3.8h-8.1v-1.2h11.3S37 29 37 20.1s-4.8-8.6-4.8-8.6h-2.9v4.1s.2 4.9-4.8 4.9h-8.2s-4.6-.1-4.6 4.5v7.4S10.9 37 20.2 37zm4.5-2.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+      <span>PyKurs<small>Жетісу университеті</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Мәзір" aria-expanded="false">☰</button>
+    <nav class="links" id="nav">
+      <a href="#home" data-n="home">Басты бет</a>
+      <a href="#kurs" data-n="kurs">Курс туралы</a>
+      <a href="#moduldar" data-n="moduldar">Модульдер</a>
+      <a href="#redaktor" data-n="redaktor">Python редакторы</a>
+      <a href="#test" data-n="test">Қорытынды тест</a>
+      <a href="#glossariy" data-n="glossariy">Глоссарий</a>
+      <a href="#avtor" data-n="avtor">Автор</a>
+    </nav>
+  </div>
+  <div class="pbar" title="Курс бойынша жалпы прогресс"><i id="gbar"></i></div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="view on" id="v-home">
+  <section class="hero" id="home">
+    <div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="wrap">
+      <div>
+        <span class="chip"><span class="dot"></span>Электрондық оқу курсы · 2026</span>
+        <h1>Python тілінде <span>бағдарламалау</span></h1>
+        <p class="lead">Нөлден бастап нақты жобаларға дейін: айнымалылар, шарттар, циклдар, функциялар және объектіге бағытталған бағдарламалау. Әр модульде видеосабақ, теория, код мысалдары мен тест бар.</p>
+        <div class="cta">
+          <a class="btn y" href="#modul-1">Оқуды бастау <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a class="btn g" href="#moduldar">Модульдерді көру</a>
+        </div>
+        <div class="stats">
+          <div><b>4</b><span>модуль</span></div>
+          <div><b>8</b><span>видеосабақ</span></div>
+          <div><b>26</b><span>тест сұрағы</span></div>
+          <div><b id="statPct">0%</b><span>сіздің прогресіңіз</span></div>
+        </div>
+      </div>
+      <div class="win" aria-label="Python код мысалы">
+        <div class="win-top"><i></i><i></i><i></i><span>salem.py</span></div>
+        <pre id="typer"></pre>
+        <div class="out" id="typerOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kurs">
+    <div class="wrap">
+      <div class="about">
+        <div class="rv">
+          <h2>Курс туралы</h2>
+          <p>«Python тілінде бағдарламалау» электрондық курсы ақпараттық технологиялар бағытындағы студенттерге арналған. Курс Python тілінің негіздерін меңгеруге, алгоритмдік ойлауды дамытуға және шағын бағдарламаларды өз бетінше жазуға үйретеді.</p>
+          <p>Әр модуль бір тақырыпты толық қамтиды: алдымен видеосабақты көресіз, содан кейін қазақ тіліндегі теорияны оқып, код мысалдарын осы сайттағы Python редакторында іске қосасыз, соңында тест арқылы білімді тексересіз.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Оқу мақсаты:</b> Python синтаксисін, деректер құрылымдарын және ООП негіздерін меңгеру.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Оқу нәтижесі:</b> консольдық бағдарламалар, функциялар мен кластар жазу дағдысы.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Бағалау:</b> модуль тесттері (4 × 4 сұрақ) және қорытынды тест (10 сұрақ), өту шегі 70%.</span></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <div class="facts">
+            <div><b>16</b><span>сағат оқу жүктемесі</span></div>
+            <div><b>12</b><span>практикалық тапсырма</span></div>
+            <div><b>30+</b><span>код мысалы</span></div>
+            <div><b>100%</b><span>қазақ тілінде</span></div>
+          </div>
+          <h3 style="margin-top:30px">Оқу жолы</h3>
+          <div class="road" id="road"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="moduldar">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Курс модульдері</h2>
+        <p>Модульдерді ретімен өтуге кеңес береміз. Әр сабақты аяқтаған соң «Сабақты аяқтадым» батырмасын басыңыз — прогресіңіз браузерде сақталады.</p>
+      </div>
+      <div class="mods" id="mods"></div>
+    </div>
+  </section>
+
+  <section class="band" id="redaktor">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Онлайн Python редакторы</h2>
+        <p>Кодты тікелей браузерде іске қосыңыз — компьютерге ештеңе орнатудың қажеті жоқ. Редактор алғаш іске қосылғанда Python ортасы (Pyodide) жүктеледі.</p>
+      </div>
+      <div class="rv">
+        <div class="ed-tools">
+          <button class="btn p" id="runBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Іске қосу</button>
+          <select id="sample" aria-label="Дайын мысал таңдау"></select>
+          <button class="btn o" id="clearBtn">Тазалау</button>
+          <span class="status" id="pyStatus">Python ортасы әлі жүктелмеген</span>
+        </div>
+        <div class="ed">
+          <div class="codebox">
+            <div class="bar"><span>main.py</span><button id="copyEd">Көшіру</button></div>
+            <textarea id="code" spellcheck="false" aria-label="Python коды"></textarea>
+          </div>
+          <div class="side2">
+            <div><label for="stdin">Енгізу деректері (input() үшін, әр жол — бір мән)</label><textarea class="stdin" id="stdin" spellcheck="false">Джамал
+20</textarea></div>
+            <div><label>Нәтиже</label><pre class="output" id="output">Нәтиже осы жерде шығады…</pre></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="test">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Қорытынды тест</h2>
+        <p>Барлық модульдер бойынша 10 сұрақ. 70% және одан жоғары нәтиже жинасаңыз, курсты аяқтағаны туралы сертификат аласыз.</p>
+      </div>
+      <div class="rv" style="max-width:860px">
+        <div id="exam"></div>
+        <button class="btn p" id="examBtn">Нәтижені тексеру</button>
+        <div class="result" id="examRes"></div>
+        <div class="cert" id="cert">
+          <small>Ілияс Жансүгіров атындағы Жетісу университеті · Электрондық оқу курсы</small>
+          <h3>СЕРТИФИКАТ</h3>
+          <p>Осы сертификат</p>
+          <div class="who" id="certName">Студент</div>
+          <p>«Python тілінде бағдарламалау» электрондық курсын сәтті аяқтағанын растайды.<br>Қорытынды тест нәтижесі: <b id="certScore">0%</b></p>
+          <div class="sig"><div><b>Курс авторы</b>Габаев Д. Р., АЖҚ 221 ҚО</div><div><b>Берілген күні</b><span id="certDate"></span></div></div>
+        </div>
+        <div id="certForm" style="display:none;margin-top:14px">
+          <label for="certInput" style="font-weight:600">Сертификаттағы аты-жөніңіз:</label>
+          <input id="certInput" class="search" style="max-width:420px;display:block;margin-top:6px" placeholder="Аты-жөніңізді жазыңыз">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="glossariy">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Глоссарий</h2>
+        <input class="search" id="gsearch" type="search" placeholder="Терминді іздеу…" aria-label="Терминді іздеу">
+      </div>
+      <div class="gloss" id="gloss"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="avtor">
+    <div class="wrap">
+      <div class="author rv">
+        <div class="blob b1" style="opacity:.4"></div><div class="blob b2" style="opacity:.18"></div>
+        <div class="avatar">ГД</div>
+        <div>
+          <span class="chip">Курс авторы және әзірлеушісі</span>
+          <h2 style="margin-top:14px">Габаев Джамал Русланович</h2>
+          <p style="color:#d5e3f2;margin:0">Курстың мазмұны, құрылымы, дизайны және бағдарламалық коды автордың өз еңбегі болып табылады.</p>
+          <dl>
+            <dt>Тобы</dt><dd>АЖҚ 221 ҚО</dd>
+            <dt>Оқу орны</dt><dd><a href="https://zhetysu.edu.kz/" target="_blank" rel="noopener">Ілияс Жансүгіров атындағы Жетісу университеті ↗</a></dd>
+            <dt>Пән</dt><dd>Python тілінде бағдарламалау</dd>
+            <dt>Жыл</dt><dd>2026</dd>
+            <dt>Авторлық құқық</dt><dd>© 2026 Габаев Д. Р. Барлық құқықтар қорғалған.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MODULE VIEW ============ -->
+<div class="view" id="v-mod"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>© 2026 Габаев Джамал Русланович.</b> Барлық құқықтар қорғалған.<br>«Python тілінде бағдарламалау» электрондық курсы · АЖҚ 221 ҚО тобы · <a href="https://zhetysu.edu.kz/" target="_blank" rel="noopener">Жетісу университеті</a></div>
+    <div style="max-width:440px">Курс материалдарын автордың рұқсатынсыз көшіруге және таратуға тыйым салынады. Видеосабақтар YouTube платформасынан алынған, олардың авторлық құқығы тиісті авторларға тиесілі.</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+/* ---------------- ДЕРЕКТЕР ---------------- */
+const ICONS = {
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 012-3.9A12.9 12.9 0 0122 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 01-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>',
+  branch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11c0 4-6 3-9 6"/></svg>',
+  func:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 00-2 2v5a2 2 0 01-2 2 2 2 0 012 2v5a2 2 0 002 2h1M16 3h1a2 2 0 012 2v5a2 2 0 002 2 2 2 0 00-2 2v5a2 2 0 01-2 2h-1"/></svg>',
+  cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4a2 2 0 001-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>'
+};
+const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const vid='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>';
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+
+const MODULES = [
+{
+  title:'Python негіздері', icon:'rocket', hours:4,
+  short:'Python тілімен танысу, ортаны орнату, айнымалылар, деректер типтері және жолдармен жұмыс.',
+  goals:['Python тарихы мен қолданылуы','Ортаны орнату','Айнымалылар','Деректер типтері','Жолдар'],
+  lessons:[
+    {title:'Python-ға кіріспе және орнату', video:'YYXdXT2l-Gg', author:'Corey Schafer', html:`
+<p><b>Python</b> — 1991 жылы голландиялық бағдарламашы Гвидо ван Россум жасаған жоғары деңгейлі, интерпретацияланатын, жалпы мақсаттағы бағдарламалау тілі. Оның басты ерекшелігі — қарапайым әрі түсінікті синтаксис: Python коды ағылшын тіліндегі сөйлемдерге ұқсас оқылады.</p>
+<h3>Python қайда қолданылады?</h3>
+<ul><li><b>Веб-әзірлеу</b> — Django, Flask, FastAPI фреймворктері;</li><li><b>Деректер ғылымы</b> — NumPy, Pandas, Matplotlib кітапханалары;</li><li><b>Жасанды интеллект</b> — TensorFlow, PyTorch, scikit-learn;</li><li><b>Автоматтандыру</b> — файлдармен, кестелермен, интернетпен жұмысты автоматтандыратын скрипттер;</li><li><b>Ойындар мен қосымшалар</b> — Pygame, Tkinter.</li></ul>
+<h3>Python-ды орнату</h3>
+<p>1) <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> сайтынан соңғы нұсқаны жүктеңіз. 2) Орнату кезінде міндетті түрде <b>«Add Python to PATH»</b> белгісін қойыңыз. 3) Терминалда (cmd) нұсқаны тексеріңіз:</p>
+<pre data-code>python --version
+# Python 3.12.x</pre>
+<p>Код жазу үшін <b>VS Code</b>, <b>PyCharm</b> немесе Python-мен бірге келетін <b>IDLE</b> ортасын қолдануға болады. Енді алғашқы бағдарламамызды жазайық:</p>
+<pre data-code>print("Сәлем, әлем!")
+print("Мен Python үйреніп жатырмын")</pre>
+<div class="note"><b>Есте сақтаңыз:</b> <code>print()</code> — экранға мәтін шығаратын кіріктірілген функция. Мәтін тырнақшаға («"» немесе «'») алынады.</div>`},
+    {title:'Айнымалылар, деректер типтері және жолдар', video:'k9TUPpGqYTo', author:'Corey Schafer', html:`
+<p><b>Айнымалы</b> — жадта мән сақтайтын атау. Python-да айнымалыны алдын ала жариялаудың қажеті жоқ: мән меншіктелген сәтте айнымалы пайда болады, ал оның типі мәнге қарай автоматты түрде анықталады.</p>
+<h3>Негізгі деректер типтері</h3>
+<ul><li><code>int</code> — бүтін сандар: <code>25</code>, <code>-7</code>;</li><li><code>float</code> — бөлшек сандар: <code>3.14</code>;</li><li><code>str</code> — жолдар (мәтін): <code>"Алматы"</code>;</li><li><code>bool</code> — логикалық мән: <code>True</code> немесе <code>False</code>.</li></ul>
+<pre data-code>aty = "Джамал"        # str
+jasy = 20             # int
+boiy = 1.78           # float
+student = True        # bool
+
+print(type(jasy))     # &lt;class 'int'&gt;
+print(f"Менің атым {aty}, жасым {jasy}")</pre>
+<h3>Жолдармен жұмыс</h3>
+<p>Жолдарды <code>+</code> арқылы біріктіруге, <code>*</code> арқылы қайталауға болады. Әр таңбаның өз индексі бар (0-ден басталады), ал кесінді (slicing) жолдың бір бөлігін алуға мүмкіндік береді.</p>
+<pre data-code>soz = "Python бағдарламалау"
+print(len(soz))        # жол ұзындығы
+print(soz.upper())     # бас әріптерге
+print(soz.lower())     # кіші әріптерге
+print(soz[0])          # P — бірінші таңба
+print(soz[0:6])        # Python — кесінді
+print(soz.replace("Python", "Java"))
+
+aty = input("Атыңыз кім? ")
+print("Қош келдің, " + aty + "!")</pre>
+<div class="note"><b>Кеңес:</b> <code>input()</code> функциясы әрқашан <b>жол</b> қайтарады. Санмен жұмыс істеу үшін оны <code>int(input())</code> түрінде түрлендіріңіз.</div>`}
+  ],
+  tasks:['Атыңыз, тобыңыз және жасыңыз туралы ақпаратты f-жол арқылы шығаратын бағдарлама жазыңыз.','Пайдаланушыдан екі сан енгізуді сұрап, олардың қосындысын, айырмасын, көбейтіндісін және бөліндісін шығарыңыз.','Енгізілген сөздің ұзындығын, бірінші және соңғы әрпін, сондай-ақ кері оқылуын (s[::-1]) шығарыңыз.'],
+  quiz:[
+    {q:'Python тілін кім жасаған?', o:['Деннис Ритчи','Гвидо ван Россум','Джеймс Гослинг','Бьёрн Страуструп'], a:1},
+    {q:'print(type(3.5)) нәтижесі қандай?', o:["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"], a:2},
+    {q:'input() функциясы қандай типті мән қайтарады?', o:['int','str','float','bool'], a:1},
+    {q:'s = "Python" болса, s[0:3] нені береді?', o:['Pyt','Pyth','yth','Python'], a:0}
+  ]
+},
+{
+  title:'Басқару құрылымдары', icon:'branch', hours:4,
+  short:'Шартты операторлар if / elif / else, логикалық амалдар, for және while циклдары.',
+  goals:['Салыстыру операторлары','if / elif / else','Логикалық and, or, not','for және range()','while, break, continue'],
+  lessons:[
+    {title:'Шартты операторлар: if, elif, else', video:'DZwmZ8Usvnk', author:'Corey Schafer', html:`
+<p>Бағдарлама әрқашан бір ретпен орындалмайды: кейде белгілі бір шартқа байланысты әр түрлі әрекет жасау керек. Ол үшін <b>шартты операторлар</b> қолданылады.</p>
+<h3>Салыстыру операторлары</h3>
+<p><code>==</code> тең, <code>!=</code> тең емес, <code>&gt;</code> үлкен, <code>&lt;</code> кіші, <code>&gt;=</code> үлкен немесе тең, <code>&lt;=</code> кіші немесе тең. Олардың нәтижесі әрқашан <code>True</code> немесе <code>False</code>.</p>
+<pre data-code>ball = int(input("Балыңызды енгізіңіз: "))
+
+if ball >= 90:
+    print("Өте жақсы — A")
+elif ball >= 75:
+    print("Жақсы — B")
+elif ball >= 50:
+    print("Қанағаттанарлық — C")
+else:
+    print("Қанағаттанарлықсыз — F")</pre>
+<div class="note"><b>Маңызды:</b> Python-да код блоктары <b>шегініс</b> (4 бос орын) арқылы белгіленеді. Шегініс дұрыс болмаса, <code>IndentationError</code> қатесі шығады.</div>
+<h3>Логикалық операторлар</h3>
+<p><code>and</code> — екі шарт та ақиқат болса; <code>or</code> — кемінде біреуі ақиқат болса; <code>not</code> — шартты керісінше өзгертеді.</p>
+<pre data-code>jas = 19
+studentpin = True
+
+if jas >= 18 and studentpin:
+    print("Студенттік жеңілдік қолжетімді")
+
+if not studentpin or jas < 18:
+    print("Жеңілдік жоқ")</pre>`},
+    {title:'Циклдар: for және while', video:'6iF8Xb7Z3wQ', author:'Corey Schafer', html:`
+<p><b>Цикл</b> — бір әрекетті бірнеше рет қайталауға арналған құрылым. Python-да циклдың екі түрі бар: <code>for</code> және <code>while</code>.</p>
+<h3>for циклы</h3>
+<p><code>for</code> тізбектің (тізім, жол, <code>range()</code>) әр элементі бойынша жүреді. <code>range(a, b, qadam)</code> — a-дан b-ға дейінгі (b кірмейді) сандар тізбегі.</p>
+<pre data-code># 7-нің көбейту кестесі
+for i in range(1, 11):
+    print(f"7 x {i} = {7 * i}")
+
+qalalar = ["Талдықорған", "Алматы", "Астана"]
+for qala in qalalar:
+    print("Қала:", qala)</pre>
+<h3>while циклы</h3>
+<p><code>while</code> шарт ақиқат болғанша орындала береді. Шарт ешқашан жалған болмаса, цикл шексіз болады — абай болыңыз!</p>
+<pre data-code>san = 1
+qosyndy = 0
+while san <= 100:
+    qosyndy += san
+    san += 1
+print("1-ден 100-ге дейінгі қосынды:", qosyndy)</pre>
+<h3>break және continue</h3>
+<p><code>break</code> циклды толық тоқтатады, <code>continue</code> ағымдағы қадамды өткізіп, келесісіне көшеді.</p>
+<pre data-code>for n in range(1, 20):
+    if n % 2 == 0:
+        continue      # жұп сандарды өткізіп жібереміз
+    if n > 11:
+        break         # 11-ден асқанда тоқтаймыз
+    print(n)</pre>`}
+  ],
+  tasks:['Енгізілген санның жұп немесе тақ екенін, оң немесе теріс екенін анықтайтын бағдарлама жазыңыз.','1-ден 9-ға дейінгі толық көбейту кестесін екі кірістірілген for циклы арқылы шығарыңыз.','«Санды тап» ойынын жазыңыз: компьютер 1–100 аралығында сан ойлайды (random модулі), ал пайдаланушы while циклы арқылы табады.'],
+  quiz:[
+    {q:'range(2, 6) қандай сандарды береді?', o:['2, 3, 4, 5, 6','2, 3, 4, 5','3, 4, 5, 6','0, 1, 2, 3, 4, 5'], a:1},
+    {q:'Циклды толық тоқтататын оператор:', o:['continue','pass','break','stop'], a:2},
+    {q:'True and False өрнегінің мәні:', o:['True','False','None','Қате'], a:1},
+    {q:'Python-да код блоктары немен белгіленеді?', o:['Жүйелі жақшалар { }','begin / end сөздері','Шегініс (бос орындар)','Нүктелі үтір'], a:2}
+  ]
+},
+{
+  title:'Деректер құрылымдары және функциялар', icon:'func', hours:4,
+  short:'Тізімдер, кортеждер, жиындар, сөздіктер және өз функцияларыңызды құру.',
+  goals:['Тізім (list)','Кортеж (tuple)','Жиын (set)','Сөздік (dict)','def, return, параметрлер'],
+  lessons:[
+    {title:'Тізімдер, кортеждер, жиындар және сөздіктер', video:'W8KRzm-HUcc', author:'Corey Schafer', html:`
+<p>Бір айнымалыда бірнеше мәнді сақтау үшін Python-да кіріктірілген <b>деректер құрылымдары</b> бар.</p>
+<h3>Тізім — list</h3>
+<p>Тізім — реттелген, өзгермелі элементтер жиыны. Ол төртбұрышты жақшамен жазылады.</p>
+<pre data-code>pander = ["Python", "Математика", "Ағылшын тілі"]
+pander.append("Физика")       # соңына қосу
+pander.insert(0, "Тарих")     # 0-позицияға қосу
+pander.remove("Математика")   # өшіру
+pander.sort()                 # сұрыптау
+print(pander, len(pander))
+print(pander[-1])             # соңғы элемент</pre>
+<h3>Кортеж, жиын, сөздік</h3>
+<ul><li><b>tuple</b> — өзгермейтін тізім: <code>(43.0, 78.4)</code>. Координаттар сияқты тұрақты деректерге ыңғайлы.</li><li><b>set</b> — тек бірегей элементтер, реті жоқ: <code>{1, 2, 3}</code>. Қайталауларды жою үшін қолданылады.</li><li><b>dict</b> — «кілт: мән» жұптары: <code>{"aty": "Джамал"}</code>.</li></ul>
+<pre data-code>koordinata = (45.01, 78.37)          # tuple
+sandar = {3, 1, 3, 2, 1}             # set → {1, 2, 3}
+print(sandar)
+
+student = {"aty": "Джамал", "tobi": "АЖҚ 221 ҚО", "kurs": 4}
+student["gpa"] = 3.6                 # жаңа кілт қосу
+for kilt, man in student.items():
+    print(kilt, "→", man)</pre>
+<div class="note"><b>Салыстыру:</b> list — <b>[ ]</b> өзгермелі; tuple — <b>( )</b> өзгермейтін; set — <b>{ }</b> бірегей мәндер; dict — <b>{кілт: мән}</b>.</div>`},
+    {title:'Функциялар: def, параметрлер, return', video:'9Os0o3wzS_I', author:'Corey Schafer', html:`
+<p><b>Функция</b> — белгілі бір тапсырманы орындайтын, атауы бар код блогы. Функциялар кодты қайта қолдануға, бағдарламаны түсінікті бөліктерге бөлуге көмектеседі.</p>
+<pre data-code>def salemdesu(aty):
+    """Пайдаланушымен амандасады"""
+    print(f"Сәлем, {aty}!")
+
+salemdesu("Джамал")
+salemdesu("Айгерім")</pre>
+<h3>return — мән қайтару</h3>
+<p><code>return</code> функцияның нәтижесін шақырған жерге қайтарады. <code>return</code> болмаса, функция <code>None</code> қайтарады.</p>
+<pre data-code>def audan(a, b=1):
+    """Тіктөртбұрыш ауданы. b-ның әдепкі мәні = 1"""
+    return a * b
+
+print(audan(5, 4))    # 20
+print(audan(7))       # 7
+
+def ortasha(*sandar):
+    return sum(sandar) / len(sandar)
+
+print(ortasha(85, 90, 78))   # 84.33...</pre>
+<h3>Lambda функциялар</h3>
+<p>Қысқа, бір жолдық функцияларды <code>lambda</code> арқылы жазуға болады:</p>
+<pre data-code>kvadrat = lambda x: x ** 2
+print(kvadrat(9))      # 81
+
+baga = [("Асқар", 78), ("Дана", 95), ("Ерлан", 88)]
+baga.sort(key=lambda t: t[1], reverse=True)
+print(baga)</pre>`}
+  ],
+  tasks:['Студенттердің бағалары тізімінен ең жоғары, ең төмен және орташа бағаны табыңыз.','Сөздік арқылы шағын «телефон кітапшасын» жасаңыз: контакт қосу, іздеу, өшіру.','Берілген санның жай сан екенін тексеретін is_prime(n) функциясын жазып, 1–50 аралығындағы жай сандарды шығарыңыз.'],
+  quiz:[
+    {q:'Тізімнің соңына элемент қосатын әдіс:', o:['add()','insert()','append()','push()'], a:2},
+    {q:'Қай деректер құрылымы өзгермейді?', o:['list','tuple','dict','set'], a:1},
+    {q:'Функцияны жариялайтын кілт сөз:', o:['function','func','def','lambda'], a:2},
+    {q:'set([1, 1, 2, 2, 3]) нәтижесі:', o:['[1, 1, 2, 2, 3]','{1, 2, 3}','(1, 2, 3)','{1: 2, 2: 3}'], a:1}
+  ]
+},
+{
+  title:'Объектіге бағытталған бағдарламалау', icon:'cube', hours:4,
+  short:'Кластар мен объектілер, мұрагерлік, қателерді өңдеу және файлдармен жұмыс — қорытынды жоба.',
+  goals:['class және объект','__init__ және self','Мұрагерлік','try / except','Файлдармен жұмыс'],
+  lessons:[
+    {title:'Кластар мен объектілер', video:'ZDa-Z5JzLYM', author:'Corey Schafer', html:`
+<p><b>Объектіге бағытталған бағдарламалау (ОБП/ООП)</b> — бағдарламаны нақты дүниедегі заттарға ұқсас <b>объектілер</b> жиыны ретінде құру тәсілі. <b>Класс</b> — объектінің үлгісі (сызбасы), ал <b>объект</b> — сол класстың нақты данасы.</p>
+<h3>Класс құру</h3>
+<p><code>__init__</code> — объект жасалғанда автоматты түрде шақырылатын арнайы әдіс (конструктор). <code>self</code> — объектінің өзіне сілтеме.</p>
+<pre data-code>class Student:
+    universitet = "Жетісу университеті"   # класс атрибуты
+
+    def __init__(self, aty, tobi, gpa):
+        self.aty = aty          # объект атрибуттары
+        self.tobi = tobi
+        self.gpa = gpa
+
+    def tanystyru(self):
+        return f"{self.aty}, {self.tobi} тобы, GPA: {self.gpa}"
+
+    def stipendiya_ma(self):
+        return self.gpa >= 3.0
+
+s1 = Student("Джамал", "АЖҚ 221 ҚО", 3.6)
+s2 = Student("Әлия", "АЖҚ 221 ҚО", 2.8)
+print(s1.tanystyru())
+print(s2.aty, "стипендия:", s2.stipendiya_ma())
+print(Student.universitet)</pre>
+<div class="note"><b>ООП-тың 4 қағидасы:</b> инкапсуляция, мұрагерлік, полиморфизм және абстракция.</div>`},
+    {title:'Мұрагерлік, қателер және файлдар — толық шолу', video:'rfscVS0vtbw', author:'freeCodeCamp.org', html:`
+<p>Бұл сабақта бүкіл курсты қорытындылайтын толық видео ұсынылады (тақырыптар бойынша жылжуға болады). Төменде мұрагерлік, қателерді өңдеу және файлдармен жұмыс қысқаша түсіндіріледі.</p>
+<h3>Мұрагерлік</h3>
+<p>Мұрагерлік жаңа класқа бар класстың атрибуттары мен әдістерін алуға мүмкіндік береді. <code>super()</code> ата-класстың әдісін шақырады.</p>
+<pre data-code>class Adam:
+    def __init__(self, aty):
+        self.aty = aty
+    def soyle(self):
+        return f"Мен — {self.aty}"
+
+class Oqytushy(Adam):
+    def __init__(self, aty, pan):
+        super().__init__(aty)
+        self.pan = pan
+    def soyle(self):                       # полиморфизм
+        return super().soyle() + f", {self.pan} пәнінің оқытушысымын"
+
+print(Oqytushy("Асан", "Python").soyle())</pre>
+<h3>Қателерді өңдеу: try / except</h3>
+<pre data-code>try:
+    a = int(input("Санды енгізіңіз: "))
+    print(100 / a)
+except ValueError:
+    print("Қате: сан енгізу керек!")
+except ZeroDivisionError:
+    print("Қате: нөлге бөлуге болмайды!")
+finally:
+    print("Бағдарлама аяқталды")</pre>
+<h3>Файлдармен жұмыс</h3>
+<p><code>with open()</code> файлды ашып, жұмыс біткен соң автоматты түрде жабады. Режимдер: <code>"r"</code> — оқу, <code>"w"</code> — жазу, <code>"a"</code> — соңына қосу.</p>
+<pre data-code>with open("studentter.txt", "w", encoding="utf-8") as f:
+    f.write("Джамал\\nӘлия\\nДана\\n")
+
+with open("studentter.txt", "r", encoding="utf-8") as f:
+    for i, jol in enumerate(f, start=1):
+        print(i, jol.strip())</pre>`}
+  ],
+  tasks:['BankAccount класын жазыңыз: balance атрибуты, deposit() және withdraw() әдістері (қаражат жетпесе — қате хабарламасы).','Shape базалық класынан Circle және Rectangle кластарын мұралап, әрқайсысына area() әдісін жазыңыз.','Қорытынды жоба: студенттер тізімін файлда сақтайтын, қосу/іздеу/өшіру мүмкіндігі бар консольдық «Электрондық журнал» бағдарламасы.'],
+  quiz:[
+    {q:'Объект жасалғанда автоматты шақырылатын әдіс:', o:['__str__','__init__','__main__','__new_object__'], a:1},
+    {q:'self сөзі нені білдіреді?', o:['Класстың атын','Ағымдағы объектінің өзін','Ата-класты','Глобал айнымалыны'], a:1},
+    {q:'Ата-класстың әдісін шақыру үшін:', o:['parent()','base()','super()','self.parent'], a:2},
+    {q:'Нөлге бөлгенде қандай қате пайда болады?', o:['ValueError','TypeError','ZeroDivisionError','IndexError'], a:2}
+  ]
+}];
+
+const EXAM = [
+  {q:'Python қай жылы жарыққа шықты?', o:['1985','1991','2000','2008'], a:1},
+  {q:'x = "5" + "3" болса, x мәні:', o:['8','"53"','53 (int)','Қате'], a:1},
+  {q:'10 // 3 өрнегінің нәтижесі:', o:['3.33','3','1','4'], a:1},
+  {q:'10 % 3 өрнегінің нәтижесі:', o:['1','3','0','3.3'], a:0},
+  {q:'for i in range(3): print(i) — не шығарады?', o:['1 2 3','0 1 2','0 1 2 3','3'], a:1},
+  {q:'len([1, [2, 3], 4]) мәні:', o:['4','3','2','Қате'], a:1},
+  {q:'Сөздіктен барлық кілт–мән жұптарын алатын әдіс:', o:['keys()','values()','items()','pairs()'], a:2},
+  {q:'Функция return жазылмаса, не қайтарады?', o:['0','""','None','False'], a:2},
+  {q:'Мұрагерлікте class B(A): жазбасы нені білдіреді?', o:['A класы B-дан мұраланады','B класы A-дан мұраланады','A мен B бірдей','B — A-ның объектісі'], a:1},
+  {q:'Файлды соңына қосу режимінде ашу:', o:['"r"','"w"','"a"','"x"'], a:2}
+];
+
+const GLOSS = [
+  ['Алгоритм','Есепті шешуге арналған нақты әрі реттелген қадамдар тізбегі.'],
+  ['Айнымалы','Мән сақтауға арналған, атауы бар жад аймағы.'],
+  ['Интерпретатор','Кодты жол-жолымен оқып, бірден орындайтын бағдарлама.'],
+  ['Синтаксис','Тілдегі кодты жазудың ережелері мен құрылымы.'],
+  ['Деректер типі','Мәннің түрі: int, float, str, bool, list т.б.'],
+  ['Шегініс','Код блогын белгілейтін жол басындағы бос орындар (әдетте 4).'],
+  ['Цикл','Әрекетті бірнеше рет қайталайтын құрылым: for, while.'],
+  ['Функция','Белгілі бір тапсырманы орындайтын, атауы бар қайта қолданылатын код блогы.'],
+  ['Параметр','Функцияға берілетін кіріс мәнінің атауы.'],
+  ['Тізім (list)','Реттелген, өзгермелі элементтер жиыны: [1, 2, 3].'],
+  ['Сөздік (dict)','«Кілт: мән» жұптарынан тұратын деректер құрылымы.'],
+  ['Класс','Объектілердің атрибуттары мен әдістерін сипаттайтын үлгі.'],
+  ['Объект','Класстың нақты данасы (экземпляры).'],
+  ['Мұрагерлік','Жаңа класстың бар класстың қасиеттерін иеленуі.'],
+  ['Ерекше жағдай','Бағдарлама орындалуы кезінде пайда болатын қате (exception).'],
+  ['Модуль','Функциялар мен кластар жиналған Python файлы: math, random.'],
+  ['IDE','Кодты жазуға, іске қосуға және жөндеуге арналған интеграцияланған орта.'],
+  ['Pyodide','Python-ды браузерде WebAssembly арқылы іске қосатын жоба.']
+];
+
+const SAMPLES = [
+  ['Сәлемдесу (input)', 'aty = input("Атыңыз: ")\njas = int(input("Жасыңыз: "))\nprint(f"Сәлем, {aty}! Келесі жылы сізге {jas + 1} жас болады.")'],
+  ['Көбейту кестесі', 'for i in range(1, 10):\n    print(" ".join(f"{i*j:3}" for j in range(1, 10)))'],
+  ['Фибоначчи сандары', 'def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fib(15)))'],
+  ['Student класы', 'class Student:\n    def __init__(self, aty, gpa):\n        self.aty = aty\n        self.gpa = gpa\n\n    def __str__(self):\n        return f"{self.aty} (GPA {self.gpa})"\n\ntoptar = [Student("Джамал", 3.6), Student("Дана", 3.9), Student("Ерлан", 3.1)]\nfor s in sorted(toptar, key=lambda s: s.gpa, reverse=True):\n    print(s)'],
+  ['Жай сандар', 'def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True\n\nprint([n for n in range(1, 51) if is_prime(n)])']
+];
+
+/* ---------------- КӨМЕКШІ ФУНКЦИЯЛАР ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW = 'def|class|return|if|elif|else|for|while|in|not|and|or|import|from|as|try|except|finally|with|lambda|True|False|None|break|continue|pass|is|global|yield|raise|del';
+const BI = 'print|input|len|range|int|float|str|list|dict|set|tuple|type|sum|min|max|sorted|enumerate|open|round|abs|super|self|zip|map';
+const RE = new RegExp(`(#[^\\n]*)|("""[\\s\\S]*?"""|f?"(?:\\\\.|[^"\\\\\\n])*"|f?'(?:\\\\.|[^'\\\\\\n])*')|\\b(\\d+(?:\\.\\d+)?)\\b|\\b(${KW})\\b|\\b(${BI})\\b|\\b([A-Za-z_]\\w*)(?=\\()`, 'g');
+function hl(code){
+  let out = '', last = 0, m;
+  RE.lastIndex = 0;
+  while ((m = RE.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : m[5] ? 'b' : 'f';
+    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    last = RE.lastIndex;
+  }
+  return out + esc(code.slice(last));
+}
+const decode = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+async function copy(text){ try { await navigator.clipboard.writeText(text); toast('Көшірілді ✓'); } catch(e) { toast('Көшіру мүмкін болмады'); } }
+
+/* ---------------- ПРОГРЕСС ---------------- */
+const KEY = 'pykurs-progress-v1';
+let P = { done:{}, quiz:{}, exam:0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) P = Object.assign(P, s); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} updateProgress(); };
+const TOTAL = MODULES.reduce((n, m) => n + m.lessons.length, 0);
+const modPct = i => Math.round(MODULES[i].lessons.filter((_, j) => P.done[i+'-'+j]).length / MODULES[i].lessons.length * 100);
+function updateProgress(){
+  const done = Object.keys(P.done).filter(k => P.done[k]).length;
+  const pct = Math.round(done / TOTAL * 100);
+  $('#gbar').style.width = pct + '%';
+  $('#statPct').textContent = pct + '%';
+  document.querySelectorAll('[data-mp]').forEach(el => el.style.width = modPct(+el.dataset.mp) + '%');
+  document.querySelectorAll('[data-mpt]').forEach(el => el.textContent = modPct(+el.dataset.mpt) + '% аяқталды');
+  document.querySelectorAll('.road div').forEach((el, i) => el.classList.toggle('done', modPct(i) === 100));
+}
+
+/* ---------------- БАСТЫ БЕТ ---------------- */
+$('#mods').innerHTML = MODULES.map((m, i) => `
+  <a class="mod rv" href="#modul-${i+1}">
+    <span class="num">0${i+1}</span>
+    <span class="ico">${ICONS[m.icon]}</span>
+    <small style="color:var(--muted);font-weight:600">${i+1}-модуль</small>
+    <h3>${m.title}</h3>
+    <p>${m.short}</p>
+    <div class="meta"><span>${vid}${m.lessons.length} видеосабақ</span><span>${clock}${m.hours} сағат</span><span data-mpt="${i}">0% аяқталды</span></div>
+    <div class="mprog"><i data-mp="${i}"></i></div>
+    <span class="go">Модульге өту ${arrow}</span>
+  </a>`).join('');
+$('#road').innerHTML = MODULES.map((m, i) => `<div><b>${i+1}-модуль</b><span>${m.title}</span></div>`).join('');
+$('#gloss').innerHTML = GLOSS.map(([t, d]) => `<div class="rv" data-t="${esc((t+' '+d).toLowerCase())}"><b>${t}</b><span>${d}</span></div>`).join('');
+$('#gsearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#gloss > div').forEach(d => d.style.display = d.dataset.t.includes(q) ? '' : 'none');
+});
+
+/* ---------------- ТЕСТ ---------------- */
+function quizHTML(list, name){
+  return list.map((q, i) => `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.o.map((o, j) =>
+    `<label><input type="radio" name="${name}-${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>`).join('');
+}
+function grade(list, name, resEl){
+  let ok = 0, answered = 0;
+  list.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="${name}-${i}"]:checked`);
+    document.querySelectorAll(`input[name="${name}-${i}"]`).forEach(inp => {
+      const lab = inp.parentElement; lab.classList.remove('right', 'wrong');
+      if (+inp.value === q.a) lab.classList.add('right');
+      else if (inp.checked) lab.classList.add('wrong');
+    });
+    if (sel) { answered++; if (+sel.value === q.a) ok++; }
+  });
+  const pct = Math.round(ok / list.length * 100);
+  const msg = pct >= 70 ? 'Жарайсыз! Тест сәтті тапсырылды.' : 'Тағы бір рет қайталап көріңіз — теорияға қайта оралыңыз.';
+  resEl.innerHTML = `<div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><h3 style="margin:0 0 4px">${ok} / ${list.length} дұрыс жауап</h3><span style="color:var(--muted)">${answered < list.length ? 'Кейбір сұрақтарға жауап берілмеді. ' : ''}${msg}</span></div>`;
+  resEl.classList.remove('show'); void resEl.offsetWidth; resEl.classList.add('show');
+  return pct;
+}
+$('#exam').innerHTML = quizHTML(EXAM, 'ex');
+$('#examBtn').addEventListener('click', () => {
+  const pct = grade(EXAM, 'ex', $('#examRes'));
+  P.exam = Math.max(P.exam || 0, pct); save();
+  if (pct >= 70) {
+    $('#certScore').textContent = pct + '%';
+    const d = new Date(), AI = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+    $('#certDate').textContent = `${d.getDate()} ${AI[d.getMonth()]} ${d.getFullYear()} ж.`;
+    $('#cert').classList.add('show'); $('#certForm').style.display = 'block';
+    confetti();
+  } else { $('#cert').classList.remove('show'); $('#certForm').style.display = 'none'; }
+});
+$('#certInput').addEventListener('input', e => { $('#certName').textContent = e.target.value.trim() || 'Студент'; });
+
+/* ---------------- МОДУЛЬ БЕТІ ---------------- */
+let cur = { m:0, l:0 };
+function videoHTML(l){
+  return `<div class="video" data-v="${l.video}">
+    <img src="https://i.ytimg.com/vi/${l.video}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+    <button class="poster" aria-label="Видеосабақты ойнату: ${esc(l.title)}">
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+      <b>${esc(l.title)}</b><span>Видеосабақ · ${esc(l.author)} · YouTube</span>
+    </button></div>
+    <div class="vlink"><span>Видео ағылшын тілінде: YouTube-та «Субтитрлер → Автоаударма → Қазақ» таңдауға болады.</span><a href="https://www.youtube.com/watch?v=${l.video}" target="_blank" rel="noopener">YouTube-та ашу ↗</a></div>`;
+}
+function renderModule(mi, li){
+  const m = MODULES[mi], l = m.lessons[li];
+  cur = { m:mi, l:li };
+  const lessonsBtns = m.lessons.map((x, j) => `<button data-l="${j}" class="${j===li?'on':''}"><span class="st ${P.done[mi+'-'+j]?'ok':''}">${P.done[mi+'-'+j]?check:j+1}</span><span>${esc(x.title)}</span></button>`).join('');
+  const otherMods = MODULES.map((x, j) => j===mi ? '' : `<a class="btn o" style="justify-content:flex-start" href="#modul-${j+1}">${j+1}-модуль: ${esc(x.title)}</a>`).join('');
+  const isDone = P.done[mi+'-'+li];
+  const prev = li > 0 ? `<button class="btn o" data-go="${li-1}">← Алдыңғы сабақ</button>` : (mi > 0 ? `<a class="btn o" href="#modul-${mi}">← ${mi}-модуль</a>` : '<span></span>');
+  const next = li < m.lessons.length-1 ? `<button class="btn p" data-go="${li+1}">Келесі сабақ →</button>` : (mi < MODULES.length-1 ? `<a class="btn p" href="#modul-${mi+2}">${mi+2}-модульге өту →</a>` : `<a class="btn y" href="#test">Қорытынды тестке өту →</a>`);
+  $('#v-mod').innerHTML = `
+  <section class="mhero"><div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#home">Басты бет</a> / <a href="#moduldar">Модульдер</a> / <span>${mi+1}-модуль</span></div>
+      <h1>${mi+1}-модуль. ${esc(m.title)}</h1>
+      <p>${esc(m.short)}</p>
+      <div class="goals">${m.goals.map(g => `<span>${esc(g)}</span>`).join('')}</div>
+    </div></section>
+  <div class="wrap mlayout">
+    <aside class="side"><h4>Модуль сабақтары</h4>${lessonsBtns}
+      <h4 style="margin-top:14px">Басқа модульдер</h4>${otherMods}</aside>
+    <article class="lesson">
+      <span class="tag">Сабақ ${mi+1}.${li+1}</span>
+      <h2>${esc(l.title)}</h2>
+      ${videoHTML(l)}
+      <div class="theory">${l.html}</div>
+      <div class="mnav" style="align-items:center">
+        <button class="btn ${isDone?'o':'y'}" id="doneBtn">${isDone ? '✓ Сабақ аяқталды' : 'Сабақты аяқтадым'}</button>
+      </div>
+      <div class="mnav">${prev}${next}</div>
+      ${li === m.lessons.length-1 ? `
+      <div class="panel"><h3>Практикалық тапсырмалар</h3><ol class="tasks">${m.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+        <p style="margin:14px 0 0;color:var(--muted)">Тапсырмаларды <a href="#redaktor" style="color:var(--py);font-weight:600">онлайн редакторда</a> орындап көріңіз.</p></div>
+      <div class="panel"><h3>${mi+1}-модуль бойынша тест</h3>${quizHTML(m.quiz, 'm'+mi)}
+        <button class="btn p" id="mqBtn">Тексеру</button><div class="result" id="mqRes"></div></div>` : `
+      <div class="panel"><h3>Келесі сабақта</h3><p style="margin:0">${esc(m.lessons[li+1].title)} — содан кейін практикалық тапсырмалар мен модуль тесті.</p></div>`}
+    </article>
+  </div>`;
+  // code blocks
+  $('#v-mod').querySelectorAll('pre[data-code]').forEach(pre => {
+    const code = decode(pre.innerHTML).replace(/^\n/, '');
+    const box = document.createElement('div'); box.className = 'codebox';
+    box.innerHTML = `<div class="bar"><span>python</span><button data-copy>Көшіру</button><button data-run>Редакторда ашу</button></div><pre>${hl(code)}</pre>`;
+    box.querySelector('[data-copy]').addEventListener('click', () => copy(code));
+    box.querySelector('[data-run]').addEventListener('click', () => { $('#code').value = code; location.hash = 'redaktor'; toast('Код редакторға жіберілді'); });
+    pre.replaceWith(box);
+  });
+  bindVideos($('#v-mod'));
+  $('#v-mod').querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { renderModule(mi, +b.dataset.l); window.scrollTo({top:0, behavior:'smooth'}); }));
+  $('#v-mod').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { renderModule(mi, +b.dataset.go); window.scrollTo({top:0, behavior:'smooth'}); }));
+  $('#doneBtn').addEventListener('click', () => {
+    P.done[mi+'-'+li] = !P.done[mi+'-'+li]; save();
+    if (P.done[mi+'-'+li]) { toast('Сабақ аяқталды ✓'); if (modPct(mi) === 100) confetti(); }
+    renderModule(mi, li);
+  });
+  const mq = $('#mqBtn');
+  if (mq) mq.addEventListener('click', () => { const pct = grade(m.quiz, 'm'+mi, $('#mqRes')); P.quiz[mi] = Math.max(P.quiz[mi]||0, pct); save(); if (pct === 100) confetti(); });
+}
+
+/* ---------------- ВИДЕО ---------------- */
+let framesBlocked = false;
+const fallback = id => `<div class="fb"><div><p style="font-weight:600;margin-bottom:12px">Видео осы терезеде ойнатылмайды.</p><a class="btn y" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube-та көру ↗</a></div></div>`;
+document.addEventListener('securitypolicyviolation', e => {
+  if (/frame|child/.test(e.violatedDirective || e.effectiveDirective || '')) {
+    framesBlocked = true;
+    document.querySelectorAll('.video iframe').forEach(f => { f.parentElement.innerHTML = fallback(f.parentElement.dataset.v); });
+  }
+});
+function bindVideos(root){
+  root.querySelectorAll('.video .poster').forEach(btn => btn.addEventListener('click', () => {
+    const box = btn.closest('.video'), id = box.dataset.v;
+    if (framesBlocked) { box.innerHTML = fallback(id); return; }
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="YouTube видеосабақ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }));
+}
+
+/* ---------------- МАРШРУТТАУ ---------------- */
+function route(){
+  const h = location.hash.slice(1) || 'home';
+  const mm = /^modul-([1-4])$/.exec(h);
+  $('#nav').classList.remove('open');
+  if (mm) {
+    $('#v-home').classList.remove('on'); $('#v-mod').classList.add('on');
+    renderModule(+mm[1]-1, 0);
+    window.scrollTo(0, 0);
+    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === 'moduldar'));
+  } else {
+    const wasMod = $('#v-mod').classList.contains('on');
+    $('#v-mod').classList.remove('on'); $('#v-home').classList.add('on');
+    $('#v-mod').innerHTML = '';
+    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === h));
+    const el = document.getElementById(h);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({behavior: wasMod ? 'auto' : 'smooth'}));
+  }
+  reveal();
+}
+addEventListener('hashchange', route);
+$('#menuBtn').addEventListener('click', () => { const n = $('#nav'); n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', n.classList.contains('open')); });
+
+/* ---------------- НАВИГАЦИЯ: БЕЛСЕНДІ БӨЛІМ ---------------- */
+const spy = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && $('#v-home').classList.contains('on'))
+    document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'}) : null;
+if (spy) ['home','kurs','moduldar','redaktor','test','glossariy','avtor'].forEach(id => spy.observe(document.getElementById(id)));
+
+/* ---------------- REVEAL АНИМАЦИЯСЫ ---------------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12}) : null;
+function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach((el, i) => { if (io) { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); } else el.classList.add('in'); }); }
+
+/* ---------------- HERO: ТЕРУ АНИМАЦИЯСЫ ---------------- */
+const HERO_CODE = `# Менің алғашқы Python бағдарламам
+class Student:
+    def __init__(self, aty, tobi):
+        self.aty = aty
+        self.tobi = tobi
+
+    def salem(self):
+        return f"Сәлем, мен {self.aty}!"
+
+s = Student("Джамал", "АЖҚ 221 ҚО")
+print(s.salem())
+print("Python үйренуге дайынмын!")`;
+const HERO_OUT = '>>> Сәлем, мен Джамал!\n>>> Python үйренуге дайынмын!';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function typeHero(){
+  const pre = $('#typer'), out = $('#typerOut');
+  if (reduce) { pre.innerHTML = hl(HERO_CODE); out.textContent = HERO_OUT; return; }
+  let i = 0; out.textContent = '';
+  const chars = Array.from(HERO_CODE);
+  const step = () => {
+    i += 1 + (Math.random() < .3 ? 1 : 0);
+    pre.innerHTML = hl(chars.slice(0, i).join('')) + '<span class="caret"></span>';
+    if (i < chars.length) setTimeout(step, 22 + Math.random() * 40);
+    else setTimeout(() => {
+      out.textContent = '';
+      let k = 0; const oc = Array.from(HERO_OUT);
+      const ostep = () => { out.textContent = oc.slice(0, ++k).join(''); if (k < oc.length) setTimeout(ostep, 18); else setTimeout(typeHero, 6000); };
+      ostep();
+    }, 500);
+  };
+  step();
+}
+
+/* ---------------- КОНФЕТТИ ---------------- */
+function confetti(){
+  if (reduce) return;
+  const cv = $('#confetti'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#3776ab', '#ffd43b', '#5aa0e0', '#ffffff', '#f3a712'];
+  const ps = Array.from({length:160}, () => ({x:innerWidth/2 + (Math.random()-.5)*200, y:innerHeight*.35, vx:(Math.random()-.5)*14, vy:Math.random()*-14-4, s:Math.random()*8+4, c:cols[Math.random()*cols.length|0], r:Math.random()*6, vr:(Math.random()-.5)*.3}));
+  let t = 0;
+  const frame = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); ctx.restore(); });
+    if (++t < 160) requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+  };
+  frame();
+}
+
+/* ---------------- PYTHON РЕДАКТОРЫ (Pyodide) ---------------- */
+const PYO = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+let pyodide = null, loading = null;
+$('#sample').innerHTML = SAMPLES.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join('');
+if (!$('#code').value) $('#code').value = SAMPLES[0][1];
+$('#sample').addEventListener('change', e => { $('#code').value = SAMPLES[+e.target.value][1]; });
+$('#clearBtn').addEventListener('click', () => { $('#output').textContent = ''; });
+$('#copyEd').addEventListener('click', () => copy($('#code').value));
+$('#code').addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText('    ', s, t.selectionEnd, 'end'); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+});
+function loadPy(){
+  if (loading) return loading;
+  $('#pyStatus').innerHTML = '<span class="spin"></span> Python ортасы жүктелуде (~10 МБ, бір рет)…';
+  loading = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = PYO + 'pyodide.js';
+    s.onload = () => loadPyodide({indexURL: PYO}).then(res, rej);
+    s.onerror = () => rej(new Error('pyodide.js жүктелмеді'));
+    document.head.appendChild(s);
+  }).then(p => { pyodide = p; $('#pyStatus').textContent = '✓ Python ' + p.version + ' дайын · Ctrl+Enter — іске қосу'; return p; })
+    .catch(err => { loading = null; $('#pyStatus').textContent = 'Python ортасын жүктеу мүмкін болмады. Интернет байланысын тексеріңіз.'; throw err; });
+  return loading;
+}
+async function run(){
+  const out = $('#output');
+  out.textContent = '';
+  let py;
+  try { py = await loadPy(); } catch(e) { out.innerHTML = '<span class="err">Қате: Python ортасы жүктелмеді.</span>'; return; }
+  const lines = $('#stdin').value.split('\n');
+  const write = (s, err) => { const sp = document.createElement('span'); if (err) sp.className = 'err'; sp.textContent = s + '\n'; out.appendChild(sp); };
+  py.setStdout({batched: s => write(s)});
+  py.setStderr({batched: s => write(s, true)});
+  py.setStdin({stdin: () => lines.length ? lines.shift() : null});
+  $('#runBtn').disabled = true;
+  try {
+    await py.runPythonAsync($('#code').value);
+    if (!out.textContent) write('(бағдарлама ештеңе шығарған жоқ)');
+  } catch(e) {
+    const msg = String(e.message || e).trim().split('\n');
+    const idx = msg.findIndex(l => l.includes('File "<exec>"'));
+    write(idx >= 0 ? msg.slice(idx).join('\n') : msg.slice(-3).join('\n'), true);
+  } finally { $('#runBtn').disabled = false; }
+}
+$('#runBtn').addEventListener('click', run);
+
+/* ---------------- ІСКЕ ҚОСУ ---------------- */
+updateProgress();
+route();
+typeHero();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
